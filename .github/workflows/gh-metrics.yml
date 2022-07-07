@@ -28,8 +28,7 @@ jobs:
           user: ocean
           template: classic
           base: header, activity, community, repositories, metadata
-          base_indepth: yes
-          config_display: columns
+          config_display: regular
           config_timezone: Australia/Melbourne
           plugin_achievements: yes
           plugin_activity: yes
@@ -42,6 +41,7 @@ jobs:
           plugin_languages_analysis_timeout: 15
           plugin_languages_categories: markup, programming
           plugin_languages_colors: github
+          plugin_languages_ignored: ruby, html
           plugin_languages_limit: 8
           plugin_languages_recent_categories: markup, programming
           plugin_languages_recent_days: 14
@@ -55,6 +55,5 @@ jobs:
           plugin_repositories: yes
           plugin_stars: yes
           plugin_stars_limit: 4
-          repositories_forks: yes
           repositories_affiliations: owner, collaborator
           
