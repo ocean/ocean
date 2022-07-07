@@ -31,6 +31,7 @@ jobs:
           config_display: regular
           config_timezone: Australia/Melbourne
           plugin_achievements: yes
+          plugin_achievements_display: compact
           plugin_activity: yes
           plugin_activity_days: 90
           plugin_activity_filter: all
@@ -41,7 +42,7 @@ jobs:
           plugin_languages_analysis_timeout: 15
           plugin_languages_categories: markup, programming
           plugin_languages_colors: github
-          plugin_languages_ignored: ruby, html
+          plugin_languages_ignored: ruby, html, css
           plugin_languages_limit: 8
           plugin_languages_recent_categories: markup, programming
           plugin_languages_recent_days: 14
@@ -52,7 +53,6 @@ jobs:
           plugin_notable: yes
           plugin_notable_from: organization
           plugin_notable_types: commit
-          plugin_repositories: yes
           plugin_stars: yes
           plugin_stars_limit: 4
           repositories_affiliations: owner, collaborator
