@@ -1,4 +1,4 @@
-name: Metrics
+name: Test Metrics
 on:
   # Schedule updates (once a day)
   schedule: [{cron: "15 20 * * *"}]
@@ -40,6 +40,7 @@ jobs:
           template: classic
           base: header
           config_timezone: Australia/Melbourne
+
   lines:
     runs-on: ubuntu-latest
     steps:
@@ -68,7 +69,7 @@ jobs:
           base: activity, community
           config_timezone: Australia/Melbourne
 
-  iso_calender:
+  iso_calendar:
     runs-on: ubuntu-latest
     steps:
       - uses: lowlighter/metrics@latest
@@ -123,7 +124,6 @@ jobs:
           config_timezone: Australia/Melbourne
           plugin_followup: yes
           plugin_languages: yes
-
 
   repositories:
     runs-on: ubuntu-latest
