@@ -8,6 +8,6 @@
 
 Hi, I'm Drew.
 
-I currently work as Senior Software Engineer at [Gaia Resources](https://www.gaiaresources.com.au/). 
-I am also a maintainer for [ahoy](https://github.com/ahoy-cli/ahoy), and try to contribute to other open source projects. 
+I currently work as Technical Architect at [Gaia Resources](https://www.gaiaresources.com.au/). 
+I am also a maintainer for [ahoy](https://github.com/ahoy-cli/ahoy), and contribute to other open source projects when I can. 
 
