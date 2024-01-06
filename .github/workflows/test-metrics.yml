@@ -1,7 +1,7 @@
 name: Test Metrics
 on:
   # Schedule updates (once a day)
-  schedule: [{cron: "15 20 * * *"}]
+  schedule: [{cron: "15 20 * * 1"}]
   # Lines below let you run workflow manually and on each commit (optional)
   workflow_dispatch:
   push: {branches: ["main"]}
