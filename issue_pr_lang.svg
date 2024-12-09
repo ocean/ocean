@@ -125,7 +125,7 @@
                     <rect mask="url(#languages-bar)" x="0" y="0" width="0" height="8" fill="#d1d5da"/>
                     <rect mask="url(#languages-bar)" x="0" y="0" width="249.5761635292759" height="8" fill="#00ADD8"/>
                     <rect mask="url(#languages-bar)" x="249.5761635292759" y="0" width="85.91908226508065" height="8" fill="#f1e05a"/>
-                    <rect mask="url(#languages-bar)" x="335.49524579435655" y="0" width="55.09380959663902" height="8" fill="#563d7c"/>
+                    <rect mask="url(#languages-bar)" x="335.49524579435655" y="0" width="55.09380959663902" height="8" fill="#663399"/>
                     <rect mask="url(#languages-bar)" x="390.58905539099555" y="0" width="21.467805720028842" height="8" fill="#89e051"/>
                     <rect mask="url(#languages-bar)" x="412.0568611110244" y="0" width="19.919076022552172" height="8" fill="#4F5D95"/>
                     <rect mask="url(#languages-bar)" x="431.97593713357656" y="0" width="10.958841969351267" height="8" fill="#41b883"/>
@@ -147,7 +147,7 @@
                     </div>
                     <div class="field center no-wrap language">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
-                            <path fill="#563d7c" fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"/>
+                            <path fill="#663399" fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"/>
                         </svg>
                         CSS
                     </div>
