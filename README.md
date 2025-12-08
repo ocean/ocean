@@ -7,66 +7,13 @@
 [![Linkedin Badge](https://img.shields.io/badge/-drewrobinson-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/drewrobinson/)](https://www.linkedin.com/in/drewrobinson/)
 [![StackOverflow Badge](https://img.shields.io/badge/-ocean-FE7A16?style=flat-square&logo=Stack%20Overflow&logoColor=white&link=https://stackoverflow.com/users/880056/ocean)](https://stackoverflow.com/users/880056/ocean)
 
-Hi, I'm Drew.
-
-I currently work as Technical Architect at [Gaia Resources](https://www.gaiaresources.com.au/). 
-I am also a maintainer for [ahoy](https://github.com/ahoy-cli/ahoy), and contribute to other open source projects when I can. 
-
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=300&color=0:1e90ff,100:00bfff&text=Hi,%20I'm%20S4IL&fontColor=ffffff&desc=Python%20•%20Automation%20•%20AI%20•%20Creativity&descAlign=50&fontAlign=50&fontAlignY=45" width="100%" alt="header"/>
+  <img src="https://capsule-render.vercel.app/api?type=speech&height=150&color=timeGradient&text=Hi,%20I'm%20Drew&fontColor=ffffff&fontAlign=50&fontAlignY=45" width="100%" alt="Hi, I'm Drew."/>
 </p>
 
-<div align="center">
+I currently work as Technical Architect at [Gaia Resources](https://www.gaiaresources.com.au/), a technical consultancy focused on bioversity and collections management systems. 
 
-[![GitHub followers](https://img.shields.io/github/followers/ocean?style=for-the-badge&color=00bfff&label=Followers)](https://github.com/S4IL21?tab=followers)
-![Profile Views](https://komarev.com/ghpvc/?username=ocean&style=for-the-badge&color=00bfff&labelColor=0d1117&label=Profile+Views)
-
-</div>
-
----
-
-<h2 align="center" style="color:white;">👨‍💻 About Me</h2>
-
-<div align="center">
-
-<p align="center" style="color:white; font-size:16px; max-width:600px;">
-💡 Passionate about <b>automation</b>, <b>AI</b>, and <b>creative coding</b><br><br>
-✨ Always exploring new ways to bring ideas to life through Python.
-</p>
-
-</div>
-
-<div align="center">
-
-<table style="color:white;">
-  <tr>
-    <td>💭</td>
-    <td><b>Currently learning</b></td>
-    <td>Advanced Python</td>
-  </tr>
-  <tr>
-    <td>🚀</td>
-    <td><b>Working on</b></td>
-    <td><a href="https://vibepost.ddns.net">VibePost</a></td>
-  </tr>
-  <tr>
-    <td>🤝</td>
-    <td><b>Collaborating on</b></td>
-    <td>Anything exciting!</td>
-  </tr>
-  <tr>
-    <td>📬</td>
-    <td><b>Contact</b></td>
-    <td><a href="mailto:s4il.is.a.dev@gmail.com">s4il.is.a.dev@gmail.com</a></td>
-  </tr>
-  <tr>
-    <td>🌐</td>
-    <td><b>Portfolio</b></td>
-    <td><a href="https://s4il.is-a.dev">s4il.is-a.dev</a></td>
-  </tr>
-</table>
-
-</div>
+I am also a maintainer for [ahoy](https://github.com/ahoy-cli/ahoy), [ecto_libsql](https://github.com/ocean/ecto_libsql) (which is a part of my work on ◼︎▌◆▼❚◼︎▼❚◆▌◼︎), and contribute to other open source projects when I can.
 
 ---
 
@@ -93,8 +40,4 @@ I am also a maintainer for [ahoy](https://github.com/ahoy-cli/ahoy), and contrib
 
 ---
 
-<h3 align="center" style="color:white;">
-  🚀 Creating, Automating, and Innovating.
-</h3>
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:1e90ff,100:00bfff&height=120&section=footer"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=timeGradient&height=96&section=footer"/>
