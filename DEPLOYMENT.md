@@ -96,10 +96,13 @@ You'll see output like:
 
 ## Step 7: Test the Worker
 
-Test both endpoints in your browser:
+Test all endpoints in your browser:
 
 1. **Stats Card**: `https://github-stats-worker.your-subdomain.workers.dev/stats?username=YOUR_GITHUB_USERNAME`
 2. **Isometric Graph**: `https://github-stats-worker.your-subdomain.workers.dev/isometric?username=YOUR_GITHUB_USERNAME`
+3. **Streak Tracker**: `https://github-stats-worker.your-subdomain.workers.dev/streak?username=YOUR_GITHUB_USERNAME`
+4. **Coding Habits**: `https://github-stats-worker.your-subdomain.workers.dev/habits?username=YOUR_GITHUB_USERNAME`
+5. **Notable Contributions**: `https://github-stats-worker.your-subdomain.workers.dev/notable?username=YOUR_GITHUB_USERNAME`
 
 You should see SVG images rendered in your browser.
 
@@ -130,9 +133,12 @@ git push
 
 Go to your GitHub repository → Actions → "Generate Custom GitHub Stats" → Run workflow
 
-This will generate two new files:
-- `custom-stats.svg` - Your stats card
-- `custom-isometric.svg` - Your contribution graph
+This will generate five new files:
+- `custom-stats.svg` - Your comprehensive stats card
+- `custom-isometric.svg` - Your 3D isometric contribution graph
+- `custom-streak.svg` - Your contribution streak tracker
+- `custom-habits.svg` - Your coding habits analysis
+- `custom-notable.svg` - Your notable contributions showcase
 
 ## Step 11: Update README
 
@@ -146,6 +152,18 @@ Add the SVGs to your `README.md`:
 ## Contribution Graph
 
 ![Isometric Contributions](./custom-isometric.svg)
+
+## Contribution Streak
+
+![Streak](./custom-streak.svg)
+
+## Coding Habits
+
+![Coding Habits](./custom-habits.svg)
+
+## Notable Contributions
+
+![Notable](./custom-notable.svg)
 ```
 
 Or use the worker URLs directly for always-fresh stats:
@@ -155,9 +173,21 @@ Or use the worker URLs directly for always-fresh stats:
 
 ![GitHub Stats](https://github-stats-worker.your-subdomain.workers.dev/stats?username=ocean)
 
-## Contribution Graph
+## 3D Contribution Graph
 
 ![Isometric Contributions](https://github-stats-worker.your-subdomain.workers.dev/isometric?username=ocean)
+
+## Contribution Streak 🔥
+
+![Streak](https://github-stats-worker.your-subdomain.workers.dev/streak?username=ocean)
+
+## Coding Habits ⏰
+
+![Habits](https://github-stats-worker.your-subdomain.workers.dev/habits?username=ocean)
+
+## Notable Contributions ⭐
+
+![Notable](https://github-stats-worker.your-subdomain.workers.dev/notable?username=ocean)
 ```
 
 ## Updating the Worker

@@ -3,7 +3,10 @@
 A custom Cloudflare Worker that generates beautiful SVG visualizations for your GitHub profile:
 
 - **Stats Card**: Comprehensive stats including commits, PRs, issues, code reviews, and language usage
-- **Isometric Graph**: 3D isometric view of your contribution calendar
+- **Isometric Graph**: Unique 3D isometric view of your contribution calendar
+- **Streak Tracker**: Current and longest contribution streaks
+- **Coding Habits**: Analysis of your best coding times and patterns
+- **Notable Contributions**: Showcase your most impactful merged PRs
 
 ## Features
 
@@ -11,8 +14,12 @@ A custom Cloudflare Worker that generates beautiful SVG visualizations for your 
 - 📊 Comprehensive statistics tracking
 - 🎨 Top languages with color-coded breakdown
 - 🎲 Unique isometric 3D contribution visualization
+- 🔥 Contribution streak tracking (current & longest)
+- ⏰ Coding habits analysis (best hours, most active days)
+- ⭐ Notable contributions showcase (top merged PRs)
 - ⚡ Fast edge caching (1-hour TTL)
 - 🔒 Secure with proper CORS headers
+- 🧪 Comprehensive test suite included
 
 ## Setup
 
@@ -72,9 +79,21 @@ Add these to your GitHub profile README.md:
 
 ![GitHub Stats](https://github-stats-worker.<your-subdomain>.workers.dev/stats?username=yourusername)
 
-## Contribution Graph
+## 3D Contribution Graph
 
 ![Isometric Contributions](https://github-stats-worker.<your-subdomain>.workers.dev/isometric?username=yourusername)
+
+## Contribution Streak 🔥
+
+![Streak](https://github-stats-worker.<your-subdomain>.workers.dev/streak?username=yourusername)
+
+## Coding Habits ⏰
+
+![Habits](https://github-stats-worker.<your-subdomain>.workers.dev/habits?username=yourusername)
+
+## Notable Contributions ⭐
+
+![Notable](https://github-stats-worker.<your-subdomain>.workers.dev/notable?username=yourusername)
 ```
 
 ### API Endpoints
@@ -108,6 +127,45 @@ Generates an isometric 3D visualization of the contribution calendar:
 https://your-worker.workers.dev/isometric?username=octocat
 ```
 
+#### `GET /streak?username={username}`
+
+Generates a contribution streak tracker showing:
+- Current streak (consecutive days with contributions)
+- Longest streak ever achieved
+- Total active days in the last year
+- Visual progress circles
+
+**Example:**
+```
+https://your-worker.workers.dev/streak?username=octocat
+```
+
+#### `GET /habits?username={username}`
+
+Generates a coding habits analysis showing:
+- Best 3 hours to code (most productive times)
+- Most active day of the week
+- 24-hour activity distribution chart
+- Day-by-day breakdown
+
+**Example:**
+```
+https://your-worker.workers.dev/habits?username=octocat
+```
+
+#### `GET /notable?username={username}`
+
+Generates a showcase of notable contributions:
+- Top 5 merged pull requests by impact
+- Lines added/removed for each PR
+- Repository name and merge date
+- Automatically scored and ranked by size
+
+**Example:**
+```
+https://your-worker.workers.dev/notable?username=octocat
+```
+
 ## Development
 
 Run locally:
@@ -126,37 +184,81 @@ The worker implements two levels of caching:
 
 This ensures fast response times while respecting GitHub API rate limits.
 
+## Testing
+
+Run the comprehensive test suite:
+
+```bash
+node test.js
+```
+
+This validates all components without making actual GitHub API calls:
+- ✅ GitHub client instantiation
+- ✅ All SVG generators (stats, isometric, streak, habits, notable)
+- ✅ Language statistics calculation
+- ✅ Streak calculation algorithm
+- ✅ SVG structure integrity
+
 ## Architecture
 
 ```
 worker/
 ├── src/
 │   ├── index.js       # Main worker & routing
-│   ├── github.js      # GitHub API client
+│   ├── github.js      # GitHub API client with enhanced stats
 │   ├── stats.js       # Stats card SVG generator
-│   └── isometric.js   # Isometric graph renderer
+│   ├── isometric.js   # Isometric graph renderer
+│   └── enhanced.js    # Streak, habits, notable SVG generators
+├── test.js            # Comprehensive test suite
 ├── package.json
 └── wrangler.toml      # Cloudflare config
 ```
+
+### Key Components
+
+**github.js** - GitHub API Integration:
+- `getUserStats()` - Basic stats (used by original stats endpoint)
+- `getEnhancedStats()` - Full stats including habits data
+- `getContributionCalendar()` - Contribution calendar for isometric view
+- `calculateLanguageStats()` - Language usage breakdown
+- `calculateStreaks()` - Contribution streak calculation
+- `analyzeCodingHabits()` - Coding pattern analysis
+- `findNotableContributions()` - Top PR identification
+
+**SVG Generators**:
+- `stats.js` - Main stats card with languages and metrics
+- `isometric.js` - 3D isometric contribution graph
+- `enhanced.js` - Streak tracker, coding habits, notable contributions
 
 ## Customization
 
 ### Changing Colors
 
 Edit the color schemes in:
-- `src/stats.js` - for the stats card colors
-- `src/isometric.js` - for the contribution graph colors (see `getContributionColor()`)
+- `src/stats.js` - Stats card colors and styling
+- `src/isometric.js` - Contribution graph colors (see `getContributionColor()`)
+- `src/enhanced.js` - Streak, habits, and notable contribution colors
 
 ### Adjusting Cache Duration
 
 Modify the TTL in `wrangler.toml` or in the code:
 ```javascript
-await env.CACHE?.put(cacheKey, svg, { expirationTtl: 3600 }); // 1 hour
+await env.CACHE?.put(cacheKey, svg, { expirationTtl: 3600 }); // 1 hour in seconds
 ```
 
 ### Adding More Stats
 
-Extend the GraphQL query in `src/github.js` and add rendering logic in `src/stats.js`.
+1. Extend the GraphQL query in `src/github.js` (use `getEnhancedStats()` as a template)
+2. Add rendering logic in the appropriate SVG generator
+3. Create a new endpoint in `src/index.js`
+4. Add caching for the new endpoint
+
+### Customizing Metrics
+
+Modify what data is displayed:
+- Change top languages count: Edit `slice(0, 8)` in `calculateLanguageStats()`
+- Adjust notable PRs shown: Change `maxResults` in `findNotableContributions()`
+- Modify best hours count: Edit `slice(0, 3)` in `analyzeCodingHabits()`
 
 ## Troubleshooting
 

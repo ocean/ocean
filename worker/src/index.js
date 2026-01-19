@@ -6,6 +6,7 @@
 import { GitHubClient } from './github.js';
 import { generateStatsSVG } from './stats.js';
 import { generateIsometricSVG } from './isometric.js';
+import { generateStreakSVG, generateHabitsSVG, generateNotableContributionsSVG } from './enhanced.js';
 
 /**
  * Main request handler
@@ -33,6 +34,12 @@ export default {
         return await handleStats(url, env, corsHeaders);
       } else if (pathname === '/isometric') {
         return await handleIsometric(url, env, corsHeaders);
+      } else if (pathname === '/streak') {
+        return await handleStreak(url, env, corsHeaders);
+      } else if (pathname === '/habits') {
+        return await handleHabits(url, env, corsHeaders);
+      } else if (pathname === '/notable') {
+        return await handleNotable(url, env, corsHeaders);
       } else if (pathname === '/') {
         return handleRoot(corsHeaders);
       } else {
@@ -163,6 +170,168 @@ async function handleIsometric(url, env, corsHeaders) {
 }
 
 /**
+ * Handle /streak endpoint
+ */
+async function handleStreak(url, env, corsHeaders) {
+  const username = url.searchParams.get('username');
+
+  if (!username) {
+    return new Response(
+      generateErrorSVG('Missing username parameter'),
+      {
+        status: 400,
+        headers: {
+          ...corsHeaders,
+          'Content-Type': 'image/svg+xml',
+        },
+      }
+    );
+  }
+
+  // Check cache first
+  const cacheKey = `streak:${username}`;
+  const cached = await env.CACHE?.get(cacheKey);
+  if (cached) {
+    return new Response(cached, {
+      headers: {
+        ...corsHeaders,
+        'Content-Type': 'image/svg+xml',
+        'Cache-Control': 'public, max-age=3600',
+        'X-Cache': 'HIT',
+      },
+    });
+  }
+
+  // Fetch data
+  const github = new GitHubClient(env.GITHUB_TOKEN);
+  const userData = await github.getEnhancedStats(username);
+  const streakData = github.calculateStreaks(userData.user.contributionsCollection.contributionCalendar);
+
+  // Generate SVG
+  const svg = generateStreakSVG(streakData, username);
+
+  // Cache the result
+  await env.CACHE?.put(cacheKey, svg, { expirationTtl: 3600 });
+
+  return new Response(svg, {
+    headers: {
+      ...corsHeaders,
+      'Content-Type': 'image/svg+xml',
+      'Cache-Control': 'public, max-age=3600',
+      'X-Cache': 'MISS',
+    },
+  });
+}
+
+/**
+ * Handle /habits endpoint
+ */
+async function handleHabits(url, env, corsHeaders) {
+  const username = url.searchParams.get('username');
+
+  if (!username) {
+    return new Response(
+      generateErrorSVG('Missing username parameter'),
+      {
+        status: 400,
+        headers: {
+          ...corsHeaders,
+          'Content-Type': 'image/svg+xml',
+        },
+      }
+    );
+  }
+
+  // Check cache first
+  const cacheKey = `habits:${username}`;
+  const cached = await env.CACHE?.get(cacheKey);
+  if (cached) {
+    return new Response(cached, {
+      headers: {
+        ...corsHeaders,
+        'Content-Type': 'image/svg+xml',
+        'Cache-Control': 'public, max-age=3600',
+        'X-Cache': 'HIT',
+      },
+    });
+  }
+
+  // Fetch data
+  const github = new GitHubClient(env.GITHUB_TOKEN);
+  const userData = await github.getEnhancedStats(username);
+  const habits = github.analyzeCodingHabits(userData.user.contributionsCollection.commitContributionsByRepository);
+
+  // Generate SVG
+  const svg = generateHabitsSVG(habits, username);
+
+  // Cache the result
+  await env.CACHE?.put(cacheKey, svg, { expirationTtl: 3600 });
+
+  return new Response(svg, {
+    headers: {
+      ...corsHeaders,
+      'Content-Type': 'image/svg+xml',
+      'Cache-Control': 'public, max-age=3600',
+      'X-Cache': 'MISS',
+    },
+  });
+}
+
+/**
+ * Handle /notable endpoint
+ */
+async function handleNotable(url, env, corsHeaders) {
+  const username = url.searchParams.get('username');
+
+  if (!username) {
+    return new Response(
+      generateErrorSVG('Missing username parameter'),
+      {
+        status: 400,
+        headers: {
+          ...corsHeaders,
+          'Content-Type': 'image/svg+xml',
+        },
+      }
+    );
+  }
+
+  // Check cache first
+  const cacheKey = `notable:${username}`;
+  const cached = await env.CACHE?.get(cacheKey);
+  if (cached) {
+    return new Response(cached, {
+      headers: {
+        ...corsHeaders,
+        'Content-Type': 'image/svg+xml',
+        'Cache-Control': 'public, max-age=3600',
+        'X-Cache': 'HIT',
+      },
+    });
+  }
+
+  // Fetch data
+  const github = new GitHubClient(env.GITHUB_TOKEN);
+  const userData = await github.getEnhancedStats(username);
+  const notable = github.findNotableContributions(userData.user.pullRequests.nodes);
+
+  // Generate SVG
+  const svg = generateNotableContributionsSVG(notable, username);
+
+  // Cache the result
+  await env.CACHE?.put(cacheKey, svg, { expirationTtl: 3600 });
+
+  return new Response(svg, {
+    headers: {
+      ...corsHeaders,
+      'Content-Type': 'image/svg+xml',
+      'Cache-Control': 'public, max-age=3600',
+      'X-Cache': 'MISS',
+    },
+  });
+}
+
+/**
  * Handle root endpoint
  */
 function handleRoot(corsHeaders) {
@@ -214,6 +383,24 @@ function handleRoot(corsHeaders) {
     <pre>&lt;img src="https://your-worker.workers.dev/isometric?username=yourusername" /&gt;</pre>
   </div>
 
+  <div class="endpoint">
+    <h3>GET /streak?username={username}</h3>
+    <p>Generate contribution streak tracker</p>
+    <pre>&lt;img src="https://your-worker.workers.dev/streak?username=yourusername" /&gt;</pre>
+  </div>
+
+  <div class="endpoint">
+    <h3>GET /habits?username={username}</h3>
+    <p>Generate coding habits analysis (best hours, most active days)</p>
+    <pre>&lt;img src="https://your-worker.workers.dev/habits?username=yourusername" /&gt;</pre>
+  </div>
+
+  <div class="endpoint">
+    <h3>GET /notable?username={username}</h3>
+    <p>Generate notable contributions showcase (top merged PRs)</p>
+    <pre>&lt;img src="https://your-worker.workers.dev/notable?username=yourusername" /&gt;</pre>
+  </div>
+
   <h2>Features</h2>
   <ul>
     <li>✨ Beautiful SVG visualizations</li>
@@ -221,6 +408,9 @@ function handleRoot(corsHeaders) {
     <li>📊 Comprehensive stats: commits, PRs, issues, reviews</li>
     <li>🎯 Language usage breakdown</li>
     <li>🎲 Isometric 3D contribution graph</li>
+    <li>🔥 Contribution streak tracking</li>
+    <li>⏰ Coding habits analysis</li>
+    <li>⭐ Notable contributions showcase</li>
     <li>⚡ Fast edge caching (1 hour TTL)</li>
   </ul>
 
@@ -228,7 +418,13 @@ function handleRoot(corsHeaders) {
   <p>Add to your GitHub profile README:</p>
   <pre>![GitHub Stats](https://your-worker.workers.dev/stats?username=yourusername)
 
-![Contribution Graph](https://your-worker.workers.dev/isometric?username=yourusername)</pre>
+![Contribution Graph](https://your-worker.workers.dev/isometric?username=yourusername)
+
+![Streak Stats](https://your-worker.workers.dev/streak?username=yourusername)
+
+![Coding Habits](https://your-worker.workers.dev/habits?username=yourusername)
+
+![Notable Contributions](https://your-worker.workers.dev/notable?username=yourusername)</pre>
 </body>
 </html>
   `;

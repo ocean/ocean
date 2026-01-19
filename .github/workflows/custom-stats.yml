@@ -42,12 +42,45 @@ jobs:
 
           echo "Isometric graph generated successfully"
 
+      - name: Generate streak tracker
+        run: |
+          # Replace with your Cloudflare Worker URL after deployment
+          WORKER_URL="https://github-stats-worker.YOUR-SUBDOMAIN.workers.dev"
+          USERNAME="ocean"
+
+          echo "Fetching streak tracker from $WORKER_URL/streak?username=$USERNAME"
+          curl -f -o custom-streak.svg "$WORKER_URL/streak?username=$USERNAME"
+
+          echo "Streak tracker generated successfully"
+
+      - name: Generate coding habits
+        run: |
+          # Replace with your Cloudflare Worker URL after deployment
+          WORKER_URL="https://github-stats-worker.YOUR-SUBDOMAIN.workers.dev"
+          USERNAME="ocean"
+
+          echo "Fetching coding habits from $WORKER_URL/habits?username=$USERNAME"
+          curl -f -o custom-habits.svg "$WORKER_URL/habits?username=$USERNAME"
+
+          echo "Coding habits generated successfully"
+
+      - name: Generate notable contributions
+        run: |
+          # Replace with your Cloudflare Worker URL after deployment
+          WORKER_URL="https://github-stats-worker.YOUR-SUBDOMAIN.workers.dev"
+          USERNAME="ocean"
+
+          echo "Fetching notable contributions from $WORKER_URL/notable?username=$USERNAME"
+          curl -f -o custom-notable.svg "$WORKER_URL/notable?username=$USERNAME"
+
+          echo "Notable contributions generated successfully"
+
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add custom-stats.svg custom-isometric.svg
+          git add custom-stats.svg custom-isometric.svg custom-streak.svg custom-habits.svg custom-notable.svg
 
           # Only commit if there are changes
           if git diff --staged --quiet; then
