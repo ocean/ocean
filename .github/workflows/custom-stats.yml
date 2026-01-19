@@ -1,0 +1,59 @@
+name: Generate Custom GitHub Stats
+
+on:
+  # Run weekly on Mondays at 8:15 PM Melbourne time
+  schedule:
+    - cron: "15 20 * * 1"
+  # Allow manual trigger
+  workflow_dispatch:
+  # Run on push to main branch
+  push:
+    branches: ["main", "master"]
+
+jobs:
+  generate-stats:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate stats card
+        run: |
+          # Replace with your Cloudflare Worker URL after deployment
+          WORKER_URL="https://github-stats-worker.YOUR-SUBDOMAIN.workers.dev"
+          USERNAME="ocean"
+
+          echo "Fetching stats from $WORKER_URL/stats?username=$USERNAME"
+          curl -f -o custom-stats.svg "$WORKER_URL/stats?username=$USERNAME"
+
+          echo "Stats card generated successfully"
+
+      - name: Generate isometric contribution graph
+        run: |
+          # Replace with your Cloudflare Worker URL after deployment
+          WORKER_URL="https://github-stats-worker.YOUR-SUBDOMAIN.workers.dev"
+          USERNAME="ocean"
+
+          echo "Fetching isometric graph from $WORKER_URL/isometric?username=$USERNAME"
+          curl -f -o custom-isometric.svg "$WORKER_URL/isometric?username=$USERNAME"
+
+          echo "Isometric graph generated successfully"
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add custom-stats.svg custom-isometric.svg
+
+          # Only commit if there are changes
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update custom GitHub stats [skip ci]"
+            git push
+            echo "Changes committed and pushed"
+          fi

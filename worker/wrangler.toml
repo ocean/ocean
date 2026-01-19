@@ -1,0 +1,15 @@
+name = "github-stats-worker"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+[vars]
+CACHE_TTL = "3600"
+
+# KV namespace for caching (optional - will work without it)
+# Uncomment and create a KV namespace to enable caching:
+# [[kv_namespaces]]
+# binding = "CACHE"
+# id = "your-kv-namespace-id"
+
+# Secrets (set via: wrangler secret put GITHUB_TOKEN)
+# GITHUB_TOKEN = "your-github-personal-access-token"
