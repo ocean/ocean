@@ -30,7 +30,20 @@ wrangler login
 
 This will open a browser window to authenticate with your Cloudflare account.
 
-## Step 3: Prepare the Worker
+## Step 3: Configure Your Username
+
+**IMPORTANT**: For security, the worker is configured to only generate stats for ONE GitHub username (yours).
+
+Edit `worker/wrangler.toml` and set your GitHub username:
+
+```toml
+[vars]
+USERNAME = "ocean"  # Change this to YOUR GitHub username
+```
+
+This prevents anyone from using your GitHub token to query other users' data.
+
+## Step 4: Prepare the Worker
 
 Navigate to the worker directory:
 ```bash
@@ -42,7 +55,7 @@ Install dependencies:
 npm install
 ```
 
-## Step 4: Set GitHub Token
+## Step 5: Set GitHub Token
 
 Set your GitHub Personal Access Token as a Cloudflare secret:
 
@@ -52,7 +65,7 @@ wrangler secret put GITHUB_TOKEN
 
 When prompted, paste your GitHub token and press Enter.
 
-## Step 5: (Optional) Create KV Namespace for Caching
+## Step 6: (Optional) Create KV Namespace for Caching
 
 KV caching reduces API calls and improves performance:
 
@@ -78,7 +91,7 @@ binding = "CACHE"
 id = "your-actual-namespace-id"
 ```
 
-## Step 6: Deploy the Worker
+## Step 7: Deploy the Worker
 
 Deploy to Cloudflare:
 
@@ -94,32 +107,31 @@ You'll see output like:
 
 **Save this URL!** You'll need it for the next steps.
 
-## Step 7: Test the Worker
+## Step 8: Test the Worker
 
-Test all endpoints in your browser:
+Test all endpoints in your browser (no username parameter needed - it uses the configured USERNAME):
 
-1. **Stats Card**: `https://github-stats-worker.your-subdomain.workers.dev/stats?username=YOUR_GITHUB_USERNAME`
-2. **Isometric Graph**: `https://github-stats-worker.your-subdomain.workers.dev/isometric?username=YOUR_GITHUB_USERNAME`
-3. **Streak Tracker**: `https://github-stats-worker.your-subdomain.workers.dev/streak?username=YOUR_GITHUB_USERNAME`
-4. **Coding Habits**: `https://github-stats-worker.your-subdomain.workers.dev/habits?username=YOUR_GITHUB_USERNAME`
-5. **Notable Contributions**: `https://github-stats-worker.your-subdomain.workers.dev/notable?username=YOUR_GITHUB_USERNAME`
+1. **Stats Card**: `https://github-stats-worker.your-subdomain.workers.dev/stats`
+2. **Isometric Graph**: `https://github-stats-worker.your-subdomain.workers.dev/isometric`
+3. **Streak Tracker**: `https://github-stats-worker.your-subdomain.workers.dev/streak`
+4. **Coding Habits**: `https://github-stats-worker.your-subdomain.workers.dev/habits`
+5. **Notable Contributions**: `https://github-stats-worker.your-subdomain.workers.dev/notable`
 
-You should see SVG images rendered in your browser.
+You should see SVG images rendered in your browser. The worker will use the USERNAME configured in `wrangler.toml`.
 
-## Step 8: Update GitHub Actions Workflow
+## Step 9: Update GitHub Actions Workflow
 
-Edit `.github/workflows/custom-stats.yml` and replace the placeholder URLs:
+Edit `.github/workflows/custom-stats.yml` and replace the placeholder URL:
 
 ```yaml
 WORKER_URL="https://github-stats-worker.YOUR-SUBDOMAIN.workers.dev"
-USERNAME="YOUR_GITHUB_USERNAME"
 ```
 
-Replace:
-- `YOUR-SUBDOMAIN` with your actual Cloudflare Workers subdomain
-- `YOUR_GITHUB_USERNAME` with your GitHub username (probably "ocean")
+Replace `YOUR-SUBDOMAIN` with your actual Cloudflare Workers subdomain.
 
-## Step 9: Commit and Push
+**Note**: You no longer need to pass the username as a query parameter - it's configured in the worker.
+
+## Step 10: Commit and Push
 
 Commit the workflow file:
 
@@ -129,7 +141,7 @@ git commit -m "Add custom stats generation workflow"
 git push
 ```
 
-## Step 10: Run the Workflow
+## Step 11: Run the Workflow
 
 Go to your GitHub repository → Actions → "Generate Custom GitHub Stats" → Run workflow
 
@@ -140,7 +152,7 @@ This will generate five new files:
 - `custom-habits.svg` - Your coding habits analysis
 - `custom-notable.svg` - Your notable contributions showcase
 
-## Step 11: Update README
+## Step 12: Update README
 
 Add the SVGs to your `README.md`:
 
@@ -166,28 +178,28 @@ Add the SVGs to your `README.md`:
 ![Notable](./custom-notable.svg)
 ```
 
-Or use the worker URLs directly for always-fresh stats:
+Or use the worker URLs directly for always-fresh stats (no username parameter needed):
 
 ```markdown
 ## GitHub Stats
 
-![GitHub Stats](https://github-stats-worker.your-subdomain.workers.dev/stats?username=ocean)
+![GitHub Stats](https://github-stats-worker.your-subdomain.workers.dev/stats)
 
 ## 3D Contribution Graph
 
-![Isometric Contributions](https://github-stats-worker.your-subdomain.workers.dev/isometric?username=ocean)
+![Isometric Contributions](https://github-stats-worker.your-subdomain.workers.dev/isometric)
 
 ## Contribution Streak 🔥
 
-![Streak](https://github-stats-worker.your-subdomain.workers.dev/streak?username=ocean)
+![Streak](https://github-stats-worker.your-subdomain.workers.dev/streak)
 
 ## Coding Habits ⏰
 
-![Habits](https://github-stats-worker.your-subdomain.workers.dev/habits?username=ocean)
+![Habits](https://github-stats-worker.your-subdomain.workers.dev/habits)
 
 ## Notable Contributions ⭐
 
-![Notable](https://github-stats-worker.your-subdomain.workers.dev/notable?username=ocean)
+![Notable](https://github-stats-worker.your-subdomain.workers.dev/notable)
 ```
 
 ## Updating the Worker

@@ -23,55 +23,47 @@ jobs:
       - name: Generate stats card
         run: |
           # Replace with your Cloudflare Worker URL after deployment
+          # Note: Username is configured in the worker's wrangler.toml, not passed as a parameter
           WORKER_URL="https://github-stats-worker.YOUR-SUBDOMAIN.workers.dev"
-          USERNAME="ocean"
 
-          echo "Fetching stats from $WORKER_URL/stats?username=$USERNAME"
-          curl -f -o custom-stats.svg "$WORKER_URL/stats?username=$USERNAME"
+          echo "Fetching stats from $WORKER_URL/stats"
+          curl -f -o custom-stats.svg "$WORKER_URL/stats"
 
           echo "Stats card generated successfully"
 
       - name: Generate isometric contribution graph
         run: |
-          # Replace with your Cloudflare Worker URL after deployment
           WORKER_URL="https://github-stats-worker.YOUR-SUBDOMAIN.workers.dev"
-          USERNAME="ocean"
 
-          echo "Fetching isometric graph from $WORKER_URL/isometric?username=$USERNAME"
-          curl -f -o custom-isometric.svg "$WORKER_URL/isometric?username=$USERNAME"
+          echo "Fetching isometric graph from $WORKER_URL/isometric"
+          curl -f -o custom-isometric.svg "$WORKER_URL/isometric"
 
           echo "Isometric graph generated successfully"
 
       - name: Generate streak tracker
         run: |
-          # Replace with your Cloudflare Worker URL after deployment
           WORKER_URL="https://github-stats-worker.YOUR-SUBDOMAIN.workers.dev"
-          USERNAME="ocean"
 
-          echo "Fetching streak tracker from $WORKER_URL/streak?username=$USERNAME"
-          curl -f -o custom-streak.svg "$WORKER_URL/streak?username=$USERNAME"
+          echo "Fetching streak tracker from $WORKER_URL/streak"
+          curl -f -o custom-streak.svg "$WORKER_URL/streak"
 
           echo "Streak tracker generated successfully"
 
       - name: Generate coding habits
         run: |
-          # Replace with your Cloudflare Worker URL after deployment
           WORKER_URL="https://github-stats-worker.YOUR-SUBDOMAIN.workers.dev"
-          USERNAME="ocean"
 
-          echo "Fetching coding habits from $WORKER_URL/habits?username=$USERNAME"
-          curl -f -o custom-habits.svg "$WORKER_URL/habits?username=$USERNAME"
+          echo "Fetching coding habits from $WORKER_URL/habits"
+          curl -f -o custom-habits.svg "$WORKER_URL/habits"
 
           echo "Coding habits generated successfully"
 
       - name: Generate notable contributions
         run: |
-          # Replace with your Cloudflare Worker URL after deployment
           WORKER_URL="https://github-stats-worker.YOUR-SUBDOMAIN.workers.dev"
-          USERNAME="ocean"
 
-          echo "Fetching notable contributions from $WORKER_URL/notable?username=$USERNAME"
-          curl -f -o custom-notable.svg "$WORKER_URL/notable?username=$USERNAME"
+          echo "Fetching notable contributions from $WORKER_URL/notable"
+          curl -f -o custom-notable.svg "$WORKER_URL/notable"
 
           echo "Notable contributions generated successfully"
 

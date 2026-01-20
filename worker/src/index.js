@@ -66,13 +66,14 @@ export default {
  * Handle /stats endpoint
  */
 async function handleStats(url, env, corsHeaders) {
-  const username = url.searchParams.get('username');
+  // Use configured username from wrangler.toml to prevent token abuse
+  const username = env.USERNAME;
 
   if (!username) {
     return new Response(
-      generateErrorSVG('Missing username parameter'),
+      generateErrorSVG('USERNAME not configured in wrangler.toml'),
       {
-        status: 400,
+        status: 500,
         headers: {
           ...corsHeaders,
           'Content-Type': 'image/svg+xml',
@@ -120,13 +121,14 @@ async function handleStats(url, env, corsHeaders) {
  * Handle /isometric endpoint
  */
 async function handleIsometric(url, env, corsHeaders) {
-  const username = url.searchParams.get('username');
+  // Use configured username from wrangler.toml to prevent token abuse
+  const username = env.USERNAME;
 
   if (!username) {
     return new Response(
-      generateErrorSVG('Missing username parameter'),
+      generateErrorSVG('USERNAME not configured in wrangler.toml'),
       {
-        status: 400,
+        status: 500,
         headers: {
           ...corsHeaders,
           'Content-Type': 'image/svg+xml',
@@ -173,13 +175,14 @@ async function handleIsometric(url, env, corsHeaders) {
  * Handle /streak endpoint
  */
 async function handleStreak(url, env, corsHeaders) {
-  const username = url.searchParams.get('username');
+  // Use configured username from wrangler.toml to prevent token abuse
+  const username = env.USERNAME;
 
   if (!username) {
     return new Response(
-      generateErrorSVG('Missing username parameter'),
+      generateErrorSVG('USERNAME not configured in wrangler.toml'),
       {
-        status: 400,
+        status: 500,
         headers: {
           ...corsHeaders,
           'Content-Type': 'image/svg+xml',
@@ -227,13 +230,14 @@ async function handleStreak(url, env, corsHeaders) {
  * Handle /habits endpoint
  */
 async function handleHabits(url, env, corsHeaders) {
-  const username = url.searchParams.get('username');
+  // Use configured username from wrangler.toml to prevent token abuse
+  const username = env.USERNAME;
 
   if (!username) {
     return new Response(
-      generateErrorSVG('Missing username parameter'),
+      generateErrorSVG('USERNAME not configured in wrangler.toml'),
       {
-        status: 400,
+        status: 500,
         headers: {
           ...corsHeaders,
           'Content-Type': 'image/svg+xml',
@@ -281,13 +285,14 @@ async function handleHabits(url, env, corsHeaders) {
  * Handle /notable endpoint
  */
 async function handleNotable(url, env, corsHeaders) {
-  const username = url.searchParams.get('username');
+  // Use configured username from wrangler.toml to prevent token abuse
+  const username = env.USERNAME;
 
   if (!username) {
     return new Response(
-      generateErrorSVG('Missing username parameter'),
+      generateErrorSVG('USERNAME not configured in wrangler.toml'),
       {
-        status: 400,
+        status: 500,
         headers: {
           ...corsHeaders,
           'Content-Type': 'image/svg+xml',

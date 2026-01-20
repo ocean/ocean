@@ -21,6 +21,20 @@ A custom Cloudflare Worker that generates beautiful SVG visualizations for your 
 - 🔒 Secure with proper CORS headers
 - 🧪 Comprehensive test suite included
 
+## Security
+
+**IMPORTANT**: This worker is designed to be self-hosted and single-user. It uses YOUR GitHub token to fetch stats for YOUR username only.
+
+The username is hardcoded in `wrangler.toml` to prevent:
+- ❌ Anyone using your GitHub API token quota
+- ❌ Unauthorized access to private repository data
+- ❌ Token abuse if someone discovers your worker URL
+
+**This makes it perfect for:**
+- ✅ Personal GitHub profile pages
+- ✅ Self-hosted deployments
+- ✅ Sharing the code for others to deploy their own
+
 ## Setup
 
 ### Prerequisites
@@ -41,19 +55,25 @@ npm install -g wrangler
 wrangler login
 ```
 
-3. Install dependencies:
+3. **Configure your GitHub username** in `wrangler.toml`:
+```toml
+[vars]
+USERNAME = "your-github-username"  # Change this!
+```
+
+4. Install dependencies:
 ```bash
 cd worker
 npm install
 ```
 
-4. Set your GitHub token as a secret:
+5. Set your GitHub token as a secret:
 ```bash
 wrangler secret put GITHUB_TOKEN
 # Paste your GitHub Personal Access Token when prompted
 ```
 
-5. (Optional) Create a KV namespace for caching:
+6. (Optional) Create a KV namespace for caching:
 ```bash
 wrangler kv:namespace create "CACHE"
 # Update wrangler.toml with the returned namespace ID
@@ -72,33 +92,35 @@ The worker will be deployed to: `https://github-stats-worker.<your-subdomain>.wo
 
 ### In GitHub README
 
-Add these to your GitHub profile README.md:
+Add these to your GitHub profile README.md (no username parameter needed):
 
 ```markdown
 ## GitHub Stats
 
-![GitHub Stats](https://github-stats-worker.<your-subdomain>.workers.dev/stats?username=yourusername)
+![GitHub Stats](https://github-stats-worker.<your-subdomain>.workers.dev/stats)
 
 ## 3D Contribution Graph
 
-![Isometric Contributions](https://github-stats-worker.<your-subdomain>.workers.dev/isometric?username=yourusername)
+![Isometric Contributions](https://github-stats-worker.<your-subdomain>.workers.dev/isometric)
 
 ## Contribution Streak 🔥
 
-![Streak](https://github-stats-worker.<your-subdomain>.workers.dev/streak?username=yourusername)
+![Streak](https://github-stats-worker.<your-subdomain>.workers.dev/streak)
 
 ## Coding Habits ⏰
 
-![Habits](https://github-stats-worker.<your-subdomain>.workers.dev/habits?username=yourusername)
+![Habits](https://github-stats-worker.<your-subdomain>.workers.dev/habits)
 
 ## Notable Contributions ⭐
 
-![Notable](https://github-stats-worker.<your-subdomain>.workers.dev/notable?username=yourusername)
+![Notable](https://github-stats-worker.<your-subdomain>.workers.dev/notable)
 ```
 
 ### API Endpoints
 
-#### `GET /stats?username={username}`
+**Note**: All endpoints use the USERNAME configured in `wrangler.toml`. No query parameters needed.
+
+#### `GET /stats`
 
 Generates a comprehensive stats card showing:
 - Total commits (current year)
@@ -111,10 +133,10 @@ Generates a comprehensive stats card showing:
 
 **Example:**
 ```
-https://your-worker.workers.dev/stats?username=octocat
+https://your-worker.workers.dev/stats
 ```
 
-#### `GET /isometric?username={username}`
+#### `GET /isometric`
 
 Generates an isometric 3D visualization of the contribution calendar:
 - Shows last 365 days of contributions
@@ -124,10 +146,10 @@ Generates an isometric 3D visualization of the contribution calendar:
 
 **Example:**
 ```
-https://your-worker.workers.dev/isometric?username=octocat
+https://your-worker.workers.dev/isometric
 ```
 
-#### `GET /streak?username={username}`
+#### `GET /streak`
 
 Generates a contribution streak tracker showing:
 - Current streak (consecutive days with contributions)
@@ -137,10 +159,10 @@ Generates a contribution streak tracker showing:
 
 **Example:**
 ```
-https://your-worker.workers.dev/streak?username=octocat
+https://your-worker.workers.dev/streak
 ```
 
-#### `GET /habits?username={username}`
+#### `GET /habits`
 
 Generates a coding habits analysis showing:
 - Best 3 hours to code (most productive times)
@@ -150,10 +172,10 @@ Generates a coding habits analysis showing:
 
 **Example:**
 ```
-https://your-worker.workers.dev/habits?username=octocat
+https://your-worker.workers.dev/habits
 ```
 
-#### `GET /notable?username={username}`
+#### `GET /notable`
 
 Generates a showcase of notable contributions:
 - Top 5 merged pull requests by impact
@@ -163,7 +185,7 @@ Generates a showcase of notable contributions:
 
 **Example:**
 ```
-https://your-worker.workers.dev/notable?username=octocat
+https://your-worker.workers.dev/notable
 ```
 
 ## Development
