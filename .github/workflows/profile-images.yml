@@ -40,6 +40,40 @@ jobs:
           cp profile-3d-contrib/profile-south-season-animate.svg publish/contrib-3d.svg
           cp profile-3d-contrib/profile-night-view.svg publish/contrib-3d-dark.svg
 
+      # core_version is pinned because the default ("v2") installs the newest 2.x on each run.
+      # fail_on_error stops an error card replacing the last good one on the output branch.
+      - uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: show_icons=true&count_private=true&hide_border=true&rank_icon=github&theme=default
+          path: publish/stats.svg
+          core_version: "2.3.1"
+          fail_on_error: "true"
+
+      - uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: show_icons=true&count_private=true&hide_border=true&rank_icon=github&theme=tokyonight
+          path: publish/stats-dark.svg
+          core_version: "2.3.1"
+          fail_on_error: "true"
+
+      - uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: layout=compact&langs_count=8&hide_border=true&theme=default
+          path: publish/top-langs.svg
+          core_version: "2.3.1"
+          fail_on_error: "true"
+
+      - uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: layout=compact&langs_count=8&hide_border=true&theme=tokyonight
+          path: publish/top-langs-dark.svg
+          core_version: "2.3.1"
+          fail_on_error: "true"
+
       # Replaces the whole output branch with publish/, so every image must be generated in this job.
       - uses: crazy-max/ghaction-github-pages@1d6ee9b181a81033a16bd707a1401afa978daab4 # v5.0.0
         with:
