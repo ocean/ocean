@@ -6,6 +6,8 @@
 ![HackerNews User Badge](https://img.shields.io/hackernews/user-karma/oceanic)
 [![Linkedin Badge](https://img.shields.io/badge/-drewrobinson-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/drewrobinson/)](https://www.linkedin.com/in/drewrobinson/)
 [![StackOverflow Badge](https://img.shields.io/badge/-ocean-FE7A16?style=flat-square&logo=Stack%20Overflow&logoColor=white&link=https://stackoverflow.com/users/880056/ocean)](https://stackoverflow.com/users/880056/ocean)
+[![FM-1 projects](https://img.shields.io/badge/FM--1_projects-fm--1.drewr.dev-2B2B2B?style=flat-square)](https://fm-1.drewr.dev/)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-oceanicity-FF5E5B?style=flat-square&logo=kofi&logoColor=white)](https://ko-fi.com/oceanicity)
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=speech&height=150&color=timeGradient&text=Hi,%20I'm%20Drew&fontColor=ffffff&fontAlign=50&fontAlignY=45" width="100%" alt="Hi, I'm Drew."/>
