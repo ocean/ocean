@@ -20,9 +20,9 @@
 I currently work as Technical Architect at [Gaia Resources](https://www.gaiaresources.com.au/), a technical consultancy based in Australia which focuses on biodiversity management tools, and archives and collections management systems. 
 
 My main projects through GitHub are:
-- [ahoy](https://github.com/ahoy-cli/ahoy), a CLI tool for building CLI tools for your project, with simple YAML config files
-- [ecto_libsql](https://github.com/ocean/ecto_libsql), an Ecto ORM adapter for the Turso libsql library, a hosted SQLite ecosystem
-- [FM-SWITCH](https://github.com/ocean/FM-SWITCH), a firmware switching app for iOS and macOS for the M-Vave FM-1, a tiny synthesiser
+- [ahoy](https://github.com/ahoy-cli/ahoy) ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white), a CLI tool for building CLI tools for your project, with simple YAML config files
+- [ecto_libsql](https://github.com/ocean/ecto_libsql) ![Elixir](https://img.shields.io/badge/Elixir-4B275F?style=flat-square&logo=elixir&logoColor=white) ![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white), an Ecto ORM adapter for the Turso libsql library, a hosted SQLite ecosystem
+- [FM-SWITCH](https://github.com/ocean/FM-SWITCH) ![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white), a firmware switching app for iOS and macOS for the M-Vave FM-1, a tiny synthesiser
 
 I also build [other projects for the M-VAVE FM-1](https://fm-1.drewr.dev/), including the ESTAMPIE firmware and the FM1Kit library and CLI tool.
 
