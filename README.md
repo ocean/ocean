@@ -6,6 +6,7 @@
 ![HackerNews User Badge](https://img.shields.io/hackernews/user-karma/oceanic)
 [![Linkedin Badge](https://img.shields.io/badge/-drewrobinson-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/drewrobinson/)](https://www.linkedin.com/in/drewrobinson/)
 [![StackOverflow Badge](https://img.shields.io/badge/-ocean-FE7A16?style=flat-square&logo=Stack%20Overflow&logoColor=white&link=https://stackoverflow.com/users/880056/ocean)](https://stackoverflow.com/users/880056/ocean)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-oceanicity-FF5E5B?style=flat-square&logo=kofi&logoColor=white)](https://ko-fi.com/oceanicity)
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=speech&height=150&color=timeGradient&text=Hi,%20I'm%20Drew&fontColor=ffffff&fontAlign=50&fontAlignY=45" width="100%" alt="Hi, I'm Drew."/>
@@ -20,6 +21,8 @@
 I currently work as Technical Architect at [Gaia Resources](https://www.gaiaresources.com.au/), a technical consultancy focused on biodiversity and collections management systems. 
 
 I am also a maintainer for [ahoy](https://github.com/ahoy-cli/ahoy), [ecto_libsql](https://github.com/ocean/ecto_libsql) (which is a part of my work on ▌▌▌▌▌▌▌▌▌▌), and contribute to other open source projects when I can.
+
+I also build [projects for the M-VAVE FM-1](https://fm-1.drewr.dev/), including the ESTAMPIE firmware, the FM-SWITCH app and the FM1Kit library.
 
 ---
 
