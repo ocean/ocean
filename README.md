@@ -34,15 +34,15 @@ I try to make enhancing contributions to other open source projects wherever I c
 <div align="center" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
 
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-six-seven.vercel.app/api?username=ocean&show_icons=true&count_private=true&hide_border=true&rank_icon=github&theme=tokyonight">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-six-seven.vercel.app/api?username=ocean&show_icons=true&count_private=true&hide_border=true&rank_icon=github&theme=default">
-    <img alt="GitHub Stats" src="https://github-readme-stats-six-seven.vercel.app/api?username=ocean&show_icons=true&count_private=true&hide_border=true&rank_icon=github&theme=default" height="200px">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ocean/ocean/output/stats-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ocean/ocean/output/stats.svg">
+    <img alt="GitHub Stats" src="https://raw.githubusercontent.com/ocean/ocean/output/stats.svg" height="200px">
   </picture>
 
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-six-seven.vercel.app/api/top-langs/?username=ocean&layout=compact&langs_count=8&hide_border=true&theme=tokyonight">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-six-seven.vercel.app/api/top-langs/?username=ocean&layout=compact&langs_count=8&hide_border=true&theme=default">
-    <img alt="Top Languages" src="https://github-readme-stats-six-seven.vercel.app/api/top-langs/?username=ocean&layout=compact&langs_count=8&hide_border=true&theme=default" height="200px">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ocean/ocean/output/top-langs-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ocean/ocean/output/top-langs.svg">
+    <img alt="Top Languages" src="https://raw.githubusercontent.com/ocean/ocean/output/top-langs.svg" height="200px">
   </picture>
 
 </div>
