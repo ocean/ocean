@@ -11,7 +11,13 @@
   <img src="https://capsule-render.vercel.app/api?type=speech&height=150&color=timeGradient&text=Hi,%20I'm%20Drew&fontColor=ffffff&fontAlign=50&fontAlignY=45" width="100%" alt="Hi, I'm Drew."/>
 </p>
 
-I currently work as Technical Architect at [Gaia Resources](https://www.gaiaresources.com.au/), a technical consultancy focused on bioversity and collections management systems. 
+<p align="center">
+  <a href="https://github.com/ocean">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3500&pause=1200&color=0285FF&center=true&vCenter=true&width=560&lines=Technical+Architect+at+Gaia+Resources;Maintainer+of+ahoy+and+ecto_libsql;Open+source+contributor" alt="Technical Architect at Gaia Resources. Maintainer of ahoy and ecto_libsql. Open source contributor."/>
+  </a>
+</p>
+
+I currently work as Technical Architect at [Gaia Resources](https://www.gaiaresources.com.au/), a technical consultancy focused on biodiversity and collections management systems. 
 
 I am also a maintainer for [ahoy](https://github.com/ahoy-cli/ahoy), [ecto_libsql](https://github.com/ocean/ecto_libsql) (which is a part of my work on ▌▌▌▌▌▌▌▌▌▌), and contribute to other open source projects when I can.
 
@@ -20,22 +26,35 @@ I am also a maintainer for [ahoy](https://github.com/ahoy-cli/ahoy), [ecto_libsq
 <div align="center" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
 
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-six-seven.vercel.app/api?username=ocean&show_icons=true&count_private=true&theme=tokyonight">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-six-seven.vercel.app/api?username=ocean&show_icons=true&count_private=true&theme=default">
-    <img alt="GitHub Stats" src="https://github-readme-stats-six-seven.vercel.app/api?username=ocean&show_icons=true&count_private=true&theme=default" height="200px">
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-six-seven.vercel.app/api?username=ocean&show_icons=true&count_private=true&hide_border=true&rank_icon=github&theme=tokyonight">
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-six-seven.vercel.app/api?username=ocean&show_icons=true&count_private=true&hide_border=true&rank_icon=github&theme=default">
+    <img alt="GitHub Stats" src="https://github-readme-stats-six-seven.vercel.app/api?username=ocean&show_icons=true&count_private=true&hide_border=true&rank_icon=github&theme=default" height="200px">
   </picture>
 
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-six-seven.vercel.app/api/top-langs/?username=ocean&layout=compact&langs_count=8&theme=tokyonight">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-six-seven.vercel.app/api/top-langs/?username=ocean&layout=compact&langs_count=8&theme=default">
-    <img alt="Top Languages" src="https://github-readme-stats-six-seven.vercel.app/api/top-langs/?username=ocean&layout=compact&langs_count=8&theme=default" height="200px">
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-six-seven.vercel.app/api/top-langs/?username=ocean&layout=compact&langs_count=8&hide_border=true&theme=tokyonight">
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-six-seven.vercel.app/api/top-langs/?username=ocean&layout=compact&langs_count=8&hide_border=true&theme=default">
+    <img alt="Top Languages" src="https://github-readme-stats-six-seven.vercel.app/api/top-langs/?username=ocean&layout=compact&langs_count=8&hide_border=true&theme=default" height="200px">
   </picture>
 
 </div>
 
 <div align="center">
   <br>
-  <img src="https://streak-stats.demolab.com?user=ocean&theme=tokyonight" alt="GitHub Streak" height="200px"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=ocean&theme=tokyonight&hide_border=true">
+    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=ocean&theme=default&hide_border=true">
+    <img alt="GitHub Streak" src="https://streak-stats.demolab.com?user=ocean&theme=default&hide_border=true" height="200px">
+  </picture>
+</div>
+
+<div align="center">
+  <br>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ocean/ocean/output/snake-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ocean/ocean/output/snake.svg">
+    <img alt="Snake eating my contribution graph" src="https://raw.githubusercontent.com/ocean/ocean/output/snake.svg">
+  </picture>
 </div>
 
 ---

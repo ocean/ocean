@@ -1,0 +1,27 @@
+name: Contribution snake
+
+on:
+  # Regenerate daily at 20:15 UTC.
+  schedule: [{cron: "15 20 * * *"}]
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg?palette=github-light&color_snake=#0285ff
+            dist/snake-dark.svg?palette=github-dark&color_snake=#7aa2f7
+
+      - uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: output
+          build_dir: dist
+          commit_message: "Update contribution snake [skip ci]"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
