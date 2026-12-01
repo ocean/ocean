@@ -32,16 +32,19 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
 
-      - name: Collect 3D contribution graphs
+      # snk runs in Docker as root, so dist/ is root-owned; collect into a runner-owned folder.
+      - name: Collect images
         run: |
-          cp profile-3d-contrib/profile-south-season-animate.svg dist/contrib-3d.svg
-          cp profile-3d-contrib/profile-night-view.svg dist/contrib-3d-dark.svg
+          mkdir publish
+          cp dist/snake.svg dist/snake-dark.svg publish/
+          cp profile-3d-contrib/profile-south-season-animate.svg publish/contrib-3d.svg
+          cp profile-3d-contrib/profile-night-view.svg publish/contrib-3d-dark.svg
 
-      # Replaces the whole output branch with dist/, so every image must be generated in this job.
+      # Replaces the whole output branch with publish/, so every image must be generated in this job.
       - uses: crazy-max/ghaction-github-pages@1d6ee9b181a81033a16bd707a1401afa978daab4 # v5.0.0
         with:
           target_branch: output
-          build_dir: dist
+          build_dir: publish
           commit_message: "Update profile images [skip ci]"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
