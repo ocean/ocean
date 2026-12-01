@@ -14,15 +14,20 @@
 
 <p align="center">
   <a href="https://github.com/ocean">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3500&pause=1200&color=0285FF&center=true&vCenter=true&width=560&lines=Technical+Architect+at+Gaia+Resources;Maintainer+of+ahoy+and+ecto_libsql;Open+source+contributor" alt="Technical Architect at Gaia Resources. Maintainer of ahoy and ecto_libsql. Open source contributor."/>
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3500&pause=1200&color=0285FF&center=true&vCenter=true&width=560&lines=Technical+Architect+at+Gaia+Resources;Maintainer+of+ahoy,+FM-SWITCH,+and+ecto_libsql;Open+source+contributor" alt="Technical Architect at Gaia Resources. Maintainer of ahoy, FM-SWITCH, and ecto_libsql. Open source contributor."/>
   </a>
 </p>
 
-I currently work as Technical Architect at [Gaia Resources](https://www.gaiaresources.com.au/), a technical consultancy focused on biodiversity and collections management systems. 
+I currently work as Technical Architect at [Gaia Resources](https://www.gaiaresources.com.au/), a technical consultancy based in Australia which focuses on biodiversity management tools, and archives and collections management systems. 
 
-I am also a maintainer for [ahoy](https://github.com/ahoy-cli/ahoy), [ecto_libsql](https://github.com/ocean/ecto_libsql) (which is a part of my work on ▌▌▌▌▌▌▌▌▌▌), and contribute to other open source projects when I can.
+My main projects through GitHub are:
+- [ahoy](https://github.com/ahoy-cli/ahoy), a CLI tool for building CLI tools for your project, with simple YAML config files
+- [ecto_libsql](https://github.com/ocean/ecto_libsql), an Ecto ORM adapter for the Turso libsql library, a hosted SQLite ecosystem
+- [FM-SWITCH](https://github.com/ocean/FM-SWITCH), a firmware switching app for iOS and macOS for the M-Vave FM-1, a tiny synthesiser
 
-I also build [projects for the M-VAVE FM-1](https://fm-1.drewr.dev/), including the ESTAMPIE firmware, the FM-SWITCH app and the FM1Kit library.
+I also build [other projects for the M-VAVE FM-1](https://fm-1.drewr.dev/), including the ESTAMPIE firmware and the FM1Kit library and CLI tool.
+
+I try to make enhancing contributions to other open source projects wherever I can.
 
 ---
 
