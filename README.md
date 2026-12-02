@@ -17,7 +17,7 @@
   <sub>Maintainer of <b>ahoy</b>, <b>FM-SWITCH</b> and <b>ecto_libsql</b> &middot; Open source contributor</sub>
 </p>
 
-I currently work as Technical Architect at [Gaia Resources](https://www.gaiaresources.com.au/), a technical consultancy based in Australia which focuses on biodiversity management tools, and archives and collections management systems. 
+I currently work as a Technical Architect at [Gaia Resources](https://www.gaiaresources.com.au/), a technical consultancy based in Australia which focuses on biodiversity management tools, and archives and collections management systems. 
 
 My main projects through GitHub are:
 - [ahoy](https://github.com/ahoy-cli/ahoy), a CLI tool for building CLI tools for your project, with simple YAML config files <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" height="18" align="absmiddle">
