@@ -24,7 +24,7 @@ My main projects through GitHub are:
 - [ecto_libsql](https://github.com/ocean/ecto_libsql), an Elixir [Ecto](https://github.com/elixir-ecto/ecto) ORM adapter for [LibSQL](https://github.com/tursodatabase/libsql) SQLite-compatible database files, and databases hosted on [Turso](https://turso.tech/) <img src="https://img.shields.io/badge/Elixir-4B275F?style=flat-square&logo=elixir&logoColor=white" alt="Elixir" height="18" align="absmiddle"> <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" height="18" align="absmiddle">
 - [FM-SWITCH](https://github.com/ocean/FM-SWITCH), a firmware switching app for iOS and macOS for the M-Vave FM-1, a tiny synthesiser <img src="https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift" height="18" align="absmiddle">
 
-I also build [other projects for the M-VAVE FM-1](https://fm-1.drewr.dev/), including the ESTAMPIE firmware and the FM1Kit library and CLI tool.
+I also build [other projects for the M-VAVE FM-1](https://fm-1.drewr.dev/), including the [ESTAMPIE](https://github.com/ocean/estampie) firmware and the [FM1Kit](https://github.com/ocean/FM1Kit) library and CLI tool.
 
 I try to make enhancing contributions to other open source projects wherever I can.
 
