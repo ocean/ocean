@@ -55,15 +55,6 @@ I try to make enhancing contributions to other open source projects wherever I c
   </picture>
 </div>
 
-<div align="center">
-  <br>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ocean/ocean/output/contrib-3d-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ocean/ocean/output/contrib-3d.svg">
-    <img alt="3D contribution graph" src="https://raw.githubusercontent.com/ocean/ocean/output/contrib-3d.svg" width="80%">
-  </picture>
-</div>
-
 ---
 
 <img width="100%" src="https://raw.githubusercontent.com/ocean/ocean/output/footer.svg" alt=""/>
