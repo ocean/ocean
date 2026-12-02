@@ -9,13 +9,12 @@
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-oceanicity-FF5E5B?style=flat-square&logo=kofi&logoColor=white)](https://ko-fi.com/oceanicity)
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=speech&height=150&color=timeGradient&text=Hi,%20I'm%20Drew&fontColor=ffffff&fontAlign=50&fontAlignY=45" width="100%" alt="Hi, I'm Drew."/>
+  <img src="https://raw.githubusercontent.com/ocean/ocean/output/header.svg" width="100%" alt="Hi, I'm Drew."/>
 </p>
 
+<h3 align="center">Technical Architect at Gaia Resources</h3>
 <p align="center">
-  <a href="https://github.com/ocean">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3500&pause=1200&color=0285FF&center=true&vCenter=true&width=560&lines=Technical+Architect+at+Gaia+Resources;Maintainer+of+ahoy,+FM-SWITCH,+and+ecto_libsql;Open+source+contributor" alt="Technical Architect at Gaia Resources. Maintainer of ahoy, FM-SWITCH, and ecto_libsql. Open source contributor."/>
-  </a>
+  <sub>Maintainer of <b>ahoy</b>, <b>FM-SWITCH</b> and <b>ecto_libsql</b> &middot; Open source contributor</sub>
 </p>
 
 I currently work as Technical Architect at [Gaia Resources](https://www.gaiaresources.com.au/), a technical consultancy based in Australia which focuses on biodiversity management tools, and archives and collections management systems. 
@@ -34,15 +33,15 @@ I try to make enhancing contributions to other open source projects wherever I c
 <div align="center" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
 
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-six-seven.vercel.app/api?username=ocean&show_icons=true&count_private=true&hide_border=true&rank_icon=github&theme=tokyonight">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-six-seven.vercel.app/api?username=ocean&show_icons=true&count_private=true&hide_border=true&rank_icon=github&theme=default">
-    <img alt="GitHub Stats" src="https://github-readme-stats-six-seven.vercel.app/api?username=ocean&show_icons=true&count_private=true&hide_border=true&rank_icon=github&theme=default" height="200px">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ocean/ocean/output/stats-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ocean/ocean/output/stats.svg">
+    <img alt="GitHub Stats" src="https://raw.githubusercontent.com/ocean/ocean/output/stats.svg" height="200px">
   </picture>
 
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-six-seven.vercel.app/api/top-langs/?username=ocean&layout=compact&langs_count=8&hide_border=true&theme=tokyonight">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-six-seven.vercel.app/api/top-langs/?username=ocean&layout=compact&langs_count=8&hide_border=true&theme=default">
-    <img alt="Top Languages" src="https://github-readme-stats-six-seven.vercel.app/api/top-langs/?username=ocean&layout=compact&langs_count=8&hide_border=true&theme=default" height="200px">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ocean/ocean/output/top-langs-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ocean/ocean/output/top-langs.svg">
+    <img alt="Top Languages" src="https://raw.githubusercontent.com/ocean/ocean/output/top-langs.svg" height="200px">
   </picture>
 
 </div>
@@ -50,9 +49,9 @@ I try to make enhancing contributions to other open source projects wherever I c
 <div align="center">
   <br>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=ocean&theme=tokyonight&hide_border=true">
-    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=ocean&theme=default&hide_border=true">
-    <img alt="GitHub Streak" src="https://streak-stats.demolab.com?user=ocean&theme=default&hide_border=true" height="200px">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ocean/ocean/output/streak-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ocean/ocean/output/streak.svg">
+    <img alt="GitHub Streak" src="https://raw.githubusercontent.com/ocean/ocean/output/streak.svg" height="200px">
   </picture>
 </div>
 
@@ -65,15 +64,6 @@ I try to make enhancing contributions to other open source projects wherever I c
   </picture>
 </div>
 
-<div align="center">
-  <br>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ocean/ocean/output/snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ocean/ocean/output/snake.svg">
-    <img alt="Snake eating my contribution graph" src="https://raw.githubusercontent.com/ocean/ocean/output/snake.svg">
-  </picture>
-</div>
-
 ---
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=timeGradient&height=96&section=footer"/>
+<img width="100%" src="https://raw.githubusercontent.com/ocean/ocean/output/footer.svg" alt=""/>

@@ -19,32 +19,25 @@ jobs:
     permissions:
       contents: write # Push generated images to the output branch.
     steps:
-      - uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake.svg?palette=github-light&color_snake=#0285ff
-            dist/snake-dark.svg?palette=github-dark&color_snake=#7aa2f7
+          persist-credentials: false
 
-      # Writes every theme to profile-3d-contrib/; only two are published.
-      - uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+      - name: Generate images
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          USERNAME: ${{ github.repository_owner }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
+        run: python3 scripts/profile_images.py --login "$PROFILE_LOGIN" --greeting "Hi, I'm Drew" --out publish
 
-      # snk runs in Docker as root, so dist/ is root-owned; collect into a runner-owned folder.
-      - name: Collect images
+      # Replaces the output branch with a single commit holding only the generated images.
+      - name: Publish to output branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        working-directory: publish
         run: |
-          mkdir publish
-          cp dist/snake.svg dist/snake-dark.svg publish/
-          cp profile-3d-contrib/profile-south-season-animate.svg publish/contrib-3d.svg
-          cp profile-3d-contrib/profile-night-view.svg publish/contrib-3d-dark.svg
-
-      # Replaces the whole output branch with publish/, so every image must be generated in this job.
-      - uses: crazy-max/ghaction-github-pages@1d6ee9b181a81033a16bd707a1401afa978daab4 # v5.0.0
-        with:
-          target_branch: output
-          build_dir: publish
-          commit_message: "Update profile images [skip ci]"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          git init --quiet --initial-branch=output
+          git add .
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet --message="Update profile images"
+          git push --force --quiet "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
