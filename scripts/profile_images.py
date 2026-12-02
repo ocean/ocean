@@ -7,7 +7,6 @@ writes SVG files into the output directory:
     stats.svg, stats-dark.svg          Headline numbers.
     top-langs.svg, top-langs-dark.svg  Language breakdown of owned repos.
     streak.svg, streak-dark.svg        All-time contribution streaks.
-    contrib-3d.svg, contrib-3d-dark.svg  Isometric contribution calendar.
     header.svg, footer.svg             Banner and footer wave.
 
 Contribution dates come from GitHub's calendar, which is in UTC.
@@ -16,7 +15,6 @@ Contribution dates come from GitHub's calendar, which is in UTC.
 import argparse
 import datetime
 import json
-import math
 import os
 import pathlib
 import sys
@@ -49,8 +47,6 @@ THEMES = {
         "accent": "#2f80ed",
         "flame": "#fb8c00",
         "divider": "#e4e2e2",
-        # Calendar colours from no contributions up to the top quartile.
-        "levels": ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
     },
     "dark": {
         "suffix": "-dark",
@@ -62,16 +58,7 @@ THEMES = {
         "accent": "#bf91f3",
         "flame": "#ff9e64",
         "divider": "#2f3348",
-        "levels": ["#2a2e42", "#2b4c7e", "#3d6fd1", "#7aa2f7", "#bb9af7"],
     },
-}
-
-LEVEL_INDEX = {
-    "NONE": 0,
-    "FIRST_QUARTILE": 1,
-    "SECOND_QUARTILE": 2,
-    "THIRD_QUARTILE": 3,
-    "FOURTH_QUARTILE": 4,
 }
 
 # Banner and footer gradient, left to right.
@@ -85,12 +72,6 @@ query($login: String!) {
     createdAt
     contributionsCollection {
       totalCommitContributions
-      contributionCalendar {
-        totalContributions
-        weeks {
-          contributionDays { date contributionCount contributionLevel }
-        }
-      }
     }
     repositoriesContributedTo(
       first: 1
@@ -340,65 +321,6 @@ def streak_card(streak, today, theme):
     return card(495, 195, theme, "".join(parts), "Contribution streaks")
 
 
-def shade(colour, factor):
-    """Darken a #rrggbb colour by a factor between 0 and 1."""
-    red, green, blue = (int(colour[i:i + 2], 16) for i in (1, 3, 5))
-    return "#{:02x}{:02x}{:02x}".format(*(round(c * factor) for c in (red, green, blue)))
-
-
-def isometric_card(calendar, theme):
-    """Render the last year's contribution calendar as isometric bars."""
-    weeks = calendar["weeks"]
-    # Screen offsets for one week step (right, slightly down) and one day step (left, down).
-    week_x, week_y = 11.0, 3.6
-    day_x, day_y = -5.5, 6.5
-    max_height = 70
-    margin = 30
-    top = 75
-    width = round(len(weeks) * week_x - 7 * day_x + margin * 2)
-    height = round(top + max_height + len(weeks) * week_y + 7 * day_y + margin)
-    origin_x = margin - 7 * day_x
-    origin_y = top + max_height
-
-    days = []
-    for week_index, week in enumerate(weeks):
-        for day in week["contributionDays"]:
-            weekday = datetime.date.fromisoformat(day["date"]).isoweekday() % 7
-            days.append((week_index, weekday, day["contributionCount"], day["contributionLevel"]))
-    busiest = max((count for _, _, count, _ in days), default=0) or 1
-
-    def points(*pairs):
-        return " ".join(f"{px:.1f},{py:.1f}" for px, py in pairs)
-
-    faces = []
-    # Paint from the back corner forwards so nearer bars cover further ones.
-    for week_index, weekday, count, level in sorted(days, key=lambda d: d[0] + d[1]):
-        bar = 2 + (math.sqrt(count / busiest) * max_height if count else 0)
-        # Corners of the cell's footprint: back, right, front and left.
-        back = (origin_x + week_index * week_x + weekday * day_x, origin_y + week_index * week_y + weekday * day_y)
-        right = (back[0] + week_x, back[1] + week_y)
-        left = (back[0] + day_x, back[1] + day_y)
-        front = (right[0] + day_x, right[1] + day_y)
-
-        def raised(corner):
-            return (corner[0], corner[1] - bar)
-
-        colour = theme["levels"][LEVEL_INDEX[level]]
-        faces.append(
-            f'<polygon points="{points(raised(left), raised(front), front, left)}" fill="{shade(colour, 0.85)}"/>'
-            f'<polygon points="{points(raised(front), raised(right), right, front)}" fill="{shade(colour, 0.7)}"/>'
-            f'<polygon points="{points(raised(back), raised(right), raised(front), raised(left))}" fill="{colour}"/>'
-        )
-
-    total = calendar["totalContributions"]
-    title = f"{total:,} contributions in the last year"
-    body = (
-        f'<text x="{margin}" y="45" font-size="20" font-weight="600" fill="{theme["title"]}">{escape(title)}</text>'
-        + "".join(faces)
-    )
-    return card(width, height, theme, body, title)
-
-
 def gradient_definition(identifier):
     """Return a left-to-right linear gradient using the banner colours."""
     stops = "".join(
@@ -456,7 +378,6 @@ def main():
     stars = sum(repository["stargazerCount"] for repository in repositories)
     languages = language_breakdown(repositories)
     streak = streaks(counts, today)
-    calendar = profile["contributionsCollection"]["contributionCalendar"]
 
     files = {"header.svg": header_banner(arguments.greeting), "footer.svg": footer_wave()}
     for theme in THEMES.values():
@@ -464,7 +385,6 @@ def main():
         files[f"stats{suffix}.svg"] = stats_card(profile, stars, theme)
         files[f"top-langs{suffix}.svg"] = languages_card(languages, theme)
         files[f"streak{suffix}.svg"] = streak_card(streak, today, theme)
-        files[f"contrib-3d{suffix}.svg"] = isometric_card(calendar, theme)
 
     arguments.out.mkdir(parents=True, exist_ok=True)
     for name, content in files.items():
