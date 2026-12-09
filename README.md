@@ -1,5 +1,4 @@
-### Hi there 👋
----
+# Hi there, I'm Drew 👋
 
 [![Mastodon Follow](https://img.shields.io/mastodon/follow/000018916?domain=https%3A%2F%2Fmastodon.social&style=flat-square&logo=mastodon&labelColor=%23777777&color=%236364FF)](https://img.shields.io/mastodon/follow/000018916?domain=https%3A%2F%2Fmastodon.social&style=flat-square&logo=mastodon&labelColor=%23777777&color=%236364FF)
 [![Bluesky](https://img.shields.io/badge/oceanicity.bsky.social-0285FF?style=flat-square&logo=Bluesky&logoColor=white)](https://bsky.app/profile/oceanicity.bsky.social)
@@ -8,16 +7,7 @@
 [![StackOverflow Badge](https://img.shields.io/badge/-ocean-FE7A16?style=flat-square&logo=Stack%20Overflow&logoColor=white&link=https://stackoverflow.com/users/880056/ocean)](https://stackoverflow.com/users/880056/ocean)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-oceanicity-FF5E5B?style=flat-square&logo=kofi&logoColor=white)](https://ko-fi.com/oceanicity)
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ocean/ocean/output/header.svg" width="100%" alt="Hi, I'm Drew."/>
-</p>
-
-<h3 align="center">Technical Architect at Gaia Resources</h3>
-<p align="center">
-  <sub>Maintainer of <b>ahoy</b>, <b>FM-SWITCH</b> and <b>ecto_libsql</b> &middot; Open source contributor</sub>
-</p>
-
-I currently work as a Technical Architect at [Gaia Resources](https://www.gaiaresources.com.au/), a technical consultancy based in Australia which focuses on biodiversity management tools, and archives and collections management systems. 
+I'm an all-around open source contributor, you'll find me [diving into all sorts of things](https://github.com/ocean?tab=repositories).
 
 My main projects through GitHub are:
 - [ahoy](https://github.com/ahoy-cli/ahoy), a CLI tool for building CLI tools for your project, with simple YAML config files <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" height="18" align="absmiddle">
@@ -26,7 +16,9 @@ My main projects through GitHub are:
 
 I also build [other projects for the M-VAVE FM-1](https://fm-1.drewr.dev/), including the [ESTAMPIE](https://github.com/ocean/estampie) firmware and the [FM1Kit](https://github.com/ocean/FM1Kit) library and CLI tool.
 
-I try to make enhancing contributions to other open source projects wherever I can.
+I try to make enhancing contributions to all sorts of other open source projects wherever I can.
+
+I currently work as a Technical Architect at [Gaia Resources](https://www.gaiaresources.com.au/), a technical consultancy based in Australia which focuses on biodiversity management tools, and archives and collections management systems.
 
 ---
 
