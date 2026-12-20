@@ -16,7 +16,7 @@ My main projects through GitHub are:
 
 I also build [other projects for the M-VAVE FM-1](https://fm-1.drewr.dev/), including the [ESTAMPIE](https://github.com/ocean/estampie) firmware and the [FM1Kit](https://github.com/ocean/FM1Kit) library and CLI tool.
 
-I try to make enhancing contributions to all sorts of other open source projects wherever I can.
+My aim is to make enhancing contributions to other open source projects wherever I can. Exploring rabbit holes is fun!
 
 I currently work as a Technical Architect at [Gaia Resources](https://www.gaiaresources.com.au/), a technical consultancy based in Australia which focuses on biodiversity management tools, and archives and collections management systems.
 
